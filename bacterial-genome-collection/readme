@@ -1,1 +1,7 @@
+conda install -c conda-forge ncbi-datasets-cli
 
+datasets summary genome taxon "Escherichia coli" --assembly-source GenBank --as-json-lines > ecoli.jsonl
+
+python get_bangladesh_genomes.py ecoli.jsonl
+
+datasets download genome accession --inputfile ecoli_bd_accessions.txt --include genome,gff3
